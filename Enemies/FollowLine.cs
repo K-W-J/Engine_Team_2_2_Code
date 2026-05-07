@@ -77,7 +77,7 @@ namespace Enemies
             _splineAnimate.NormalizedTime = normalizedTime;
         }
         
-        public void PlayMove(int splineIndex, bool isReverse, float normalizedTime = -1)
+        public void PlayMove(bool isReverse, float normalizedTime = -1)
         {
             if (_splineAnimate.Container == null)
                 return;

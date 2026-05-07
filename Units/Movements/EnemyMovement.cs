@@ -81,7 +81,7 @@ namespace Code.Units.Movements
         public void PlayMoveAtNearPoint(Vector3 targetPos)
         {
             (Vector3 _, float normalizedTime) = _followLine.GetNearestInfo(targetPos);
-            _followLine.PlayMove(0, false, normalizedTime);
+            _followLine.PlayMove(false, normalizedTime);
         }
 
         protected override void HandleChangeMoveStat(Stat stat, float currentValue, float prevValue)

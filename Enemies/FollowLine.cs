@@ -59,8 +59,6 @@ namespace Enemies
             SetNormalizedTime(normalizedTime);
         }
 
-        //매프레임 마다 스플라인을 따라 움직여 OffsetX를 한 번만 설정하면 값이 덮이므로
-        //스플라인 위치 + OffsetX 매프레임 마다 더하여 값이 덮이지 않도록 하였다.
         private void Update()
         {
             if (_splineAnimate == null || _isMoving == false) return;
@@ -72,8 +70,6 @@ namespace Enemies
                 float deltaNormalized = speedDelta / splineCount * (_isReverse ? -1f : 1f);
                 _splineAnimate.NormalizedTime = Mathf.Clamp01(_splineAnimate.NormalizedTime + deltaNormalized);
             }
-            
-            //_splineAnimate.transform.position += _splineAnimate.transform.right * _splineOffsetX;
         }
 
         public void SetNormalizedTime(float normalizedTime)
@@ -81,7 +77,7 @@ namespace Enemies
             _splineAnimate.NormalizedTime = normalizedTime;
         }
         
-        public void PlayMove(bool isReverse, float normalizedTime = -1)
+        public void PlayMove(int splineIndex, bool isReverse, float normalizedTime = -1)
         {
             if (_splineAnimate.Container == null)
                 return;
@@ -97,31 +93,6 @@ namespace Enemies
 
             _splineAnimate.Play();
             _isMoving = true;
-        }
-
-        public void PlayMove(int splineIndex, bool isReverse, float normalizedTime)
-        {
-            if (_splineAnimate.Container == null)
-                return;
-
-            SplineContainer container = _splineAnimate.Container;
-            IReadOnlyList<Spline> splines = container.Splines;
-
-            float4x4 localToWorld = container.transform.localToWorldMatrix;
-
-            float totalLength = 0f;
-            for (int i = 0; i < splines.Count; i++)
-                totalLength += splines[i].CalculateLength(localToWorld);
-
-            float previousLength = 0f;
-            for (int i = 0; i < splineIndex; i++)
-                previousLength += splines[i].CalculateLength(localToWorld);
-
-            float currentLength = splines[splineIndex].CalculateLength(localToWorld);
-
-            float globalNormalizedTime = (previousLength + currentLength * normalizedTime) / totalLength;
-
-            PlayMove(isReverse, globalNormalizedTime);
         }
 
         [ContextMenu("Play Move")]

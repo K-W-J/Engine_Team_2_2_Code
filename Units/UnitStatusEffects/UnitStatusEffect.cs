@@ -45,7 +45,7 @@ namespace Code.Units.UnitStatusEffects
             StatusType = StatusEffectType.DEFAULT;
         }
         
-        public void ApplyStatusEffect(StatusEffectType statusEffectType, float duration = 0)
+        public bool ApplyStatusEffect(StatusEffectType statusEffectType, float duration = 0)
         {
             if (_statusEffectDict.TryGetValue(statusEffectType, out StatusEffectSo data))
             {

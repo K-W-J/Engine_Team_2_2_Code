@@ -89,11 +89,15 @@ namespace Code.Units
 
         public virtual void ApplyStatusEffect(StatusEffectType statusEffectType, float duration = 0)
         {
-            _statusEffect.ApplyStatusEffect(statusEffectType, duration);
+            if (statusEffectType == StatusEffectType.DEFAULT)
+                return;
 
-            if (statusEffectType == StatusEffectType.DEFAULT) return;
+            bool isSuccess = _statusEffect.ApplyStatusEffect(statusEffectType, duration);
 
-            ChangeState(statusEffectType.ToString());
+            if (isSuccess)
+            {
+                ChangeState(statusEffectType.ToString());
+            }
         }
 
         public void SetUpPool(Pool pool)

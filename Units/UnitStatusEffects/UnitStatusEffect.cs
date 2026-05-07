@@ -50,14 +50,13 @@ namespace Code.Units.UnitStatusEffects
             if (_statusEffectDict.TryGetValue(statusEffectType, out StatusEffectSo data))
             {
                 CurrentStatusEffectData = data;
-            }
-            else if (statusEffectType != StatusEffectType.DEFAULT)
-            {
-                Debug.LogWarning($"{statusEffectType}에 해당하는 StatusEffectSo 데이터가 없습니다.");
+                StatusType = statusEffectType;
+                Duration = duration;
+
+                return true;
             }
 
-            StatusType = statusEffectType;
-            Duration = duration;
+            return false; 
         }
     }
 }
